@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #10131c;
+    color: white;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+#room-code {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #55e6a5;
+}
+
+section {
+    background-color: #1c2230;
+    padding: 30px 60px;
+    border-radius: 16px;
+    border: 1px solid #343d50;
+    margin-top: 30px;
+}
+
+#connection-status {
+    margin-top: 25px;
+    color: #aab4c5;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    section {
+        padding: 25px;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    #room-code {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Play screen (full screen, laser pointer) ---------- */
+
+#play-screen {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #161b28 0%, #07090e 100%);
+    cursor: none;
+}
+
+#game-container,
+#trail-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#trail-canvas {
+    pointer-events: none;
+}
+
+#cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    margin-top: -11px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff2d46 55%, rgba(255, 45, 70, 0) 75%);
+    box-shadow: 0 0 20px 6px rgba(255, 45, 70, 0.7);
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* little "tip" so you can see the cursor rotate when you twist the phone */
+#cursor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    width: 4px;
+    height: 10px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background-color: #ff8a98;
+}
+
+#hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #aab4c5;
+    pointer-events: none;
+}
+
+#telemetry-info {
+    font-family: monospace;
+    color: #ff8a98;
+}

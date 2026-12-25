@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Motion Arcade</title>
+
+    <link rel="stylesheet" href="css/display.css">
+</head>
+
+<body>
+
+    <!-- Screen 1: lobby (shown until a phone connects) -->
+    <main id="lobby-screen">
+        <h1>Motion Arcade</h1>
+        <p>Control the game with your phone.</p>
+
+        <section>
+            <h2>Join the game</h2>
+            <p>Enter this code on your phone:</p>
+            <p id="room-code">------</p>
+            <button id="generate-code">Generate room code</button>
+        </section>
+
+        <p id="connection-status">Waiting for a phone...</p>
+    </main>
+
+    <!-- Screen 2: play area (shown when the phone is connected) -->
+    <div id="play-screen" hidden>
+        <div id="game-container"></div>
+        <canvas id="trail-canvas"></canvas>
+        <div id="cursor"></div>
+
+        <div id="hud">
+            <span id="hud-status">Swipe through the fruit with your phone!</span>
+            <span id="telemetry-info">x: -- y: --</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/socket.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>

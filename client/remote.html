@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Motion Arcade Remote</title>
+
+    <link rel="stylesheet" href="css/remote.css">
+</head>
+
+<body>
+    <main>
+    <h1>Motion Arcade</h1>
+    <p>Phone Controller</p>
+
+    <section id="join-section">
+        <h2>Join a Game</h2>
+
+        <label for="room-input">Enter room code:</label>
+        <input type="text" id="room-input" placeholder="ABC123">
+
+        <button id="join-button">Join Game</button>
+    </section>
+
+    <section id="motion-controls" hidden>
+        <h2>Controller</h2>
+
+        <button id="start-motion">Enable tilt control</button>
+        <button id="calibrate" class="secondary">Re-center</button>
+
+        <p class="hint">Or drag your finger here:</p>
+        <div id="touch-pad"></div>
+
+        <p id="telemetry-readout">x: -- y: --</p>
+    </section>
+
+    <p id="remote-status">Not connected</p>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/socket.js"></script>
+<script src="js/remote.js"></script>
+<script src="js/motion.js"></script>
+</body>
+
+</html>
