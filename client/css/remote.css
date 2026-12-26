@@ -81,6 +81,42 @@ button:disabled {
     touch-action: none;
 }
 
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.big-a,
+.big-pause {
+    height: 90px;
+    font-size: 36px;
+    border-radius: 50px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.big-a {
+    flex: 2;
+    background-color: #ff4757;
+    color: white;
+    box-shadow: 0 6px 0 #b3202f;
+}
+
+.big-pause {
+    flex: 1;
+    background-color: #343d50;
+    color: white;
+    box-shadow: 0 6px 0 #1f2533;
+}
+
+.big-a:active,
+.big-pause:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
 #telemetry-readout {
     font-family: monospace;
     color: #55e6a5;

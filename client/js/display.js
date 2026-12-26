@@ -18,11 +18,36 @@ let target = { x: 0.5, y: 0.5, roll: 0 };  // latest position from phone (0..1)
 let current = { x: 0.5, y: 0.5, roll: 0 }; // what is drawn
 let trail = [];                             // { x, y, time } in pixels
 let isPlaying = false;
+let mouseMode = false;                      // playing without a phone (for testing)
 
 // ---------- Lobby ----------
 
 generateButton.addEventListener("click", function () {
+    Sound.unlock(); // browsers only allow audio after a click
     socket.emit("create-room");
+});
+
+document.getElementById("mouse-play").addEventListener("click", function () {
+    Sound.unlock();
+    mouseMode = true;
+    showPlayScreen();
+});
+
+// any click on the page unlocks audio
+document.addEventListener("pointerdown", function () {
+    Sound.unlock();
+});
+
+// mouse / touch on the display also moves the pointer (handy for testing)
+window.addEventListener("pointermove", function (event) {
+    if (!isPlaying) return;
+    target.x = event.clientX / window.innerWidth;
+    target.y = event.clientY / window.innerHeight;
+});
+
+// phone buttons -> a browser event the Phaser scenes listen to
+socket.on("remote-button", function (data) {
+    window.dispatchEvent(new CustomEvent("remote-button", { detail: data.button }));
 });
 
 socket.on("room-created", function (data) {
@@ -33,6 +58,7 @@ socket.on("room-created", function (data) {
 // ---------- Switching screens ----------
 
 function showPlayScreen() {
+    if (isPlaying) return; // already playing (e.g. mouse mode, then a phone joined)
     lobbyScreen.hidden = true;
     playScreen.hidden = false;
     isPlaying = true;
@@ -40,7 +66,7 @@ function showPlayScreen() {
     current = { x: 0.5, y: 0.5, roll: 0 };
     trail = [];
     resizeCanvas();
-    startFruitGame();
+    startArcade();
 }
 
 function showLobbyScreen(message) {
@@ -48,7 +74,7 @@ function showLobbyScreen(message) {
     lobbyScreen.hidden = false;
     isPlaying = false;
     window.laserPointer = null;
-    stopFruitGame();
+    stopArcade();
     connectionStatus.textContent = message;
 }
 
@@ -58,6 +84,7 @@ socket.on("remote-connected", function () {
 
 socket.on("remote-disconnected", function () {
     // room is still open, so the same code can be used again
+    if (mouseMode) return;
     showLobbyScreen("Phone disconnected. Enter the code again to reconnect.");
 });
 

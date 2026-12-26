@@ -110,6 +110,19 @@ io.on("connection", function (socket) {
         });
     });
 
+    // Phone buttons (A = select, pause) -> forwarded to the display
+    socket.on("remote-button", function (data) {
+        const room = rooms.get(socket.data.roomCode);
+
+        if (!room || room.remote !== socket.id || !data) {
+            return;
+        }
+
+        if (data.button === "a" || data.button === "pause") {
+            io.to(room.display).emit("remote-button", { button: data.button });
+        }
+    });
+
     socket.on("disconnect", function () {
         const code = socket.data.roomCode;
         const room = rooms.get(code);

@@ -62,6 +62,29 @@ section {
 }
 
 
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #55e6a5;
+    color: #10131c;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.link-button {
+    margin-top: 10px;
+    background: none;
+    color: #aab4c5;
+    text-decoration: underline;
+    font-weight: normal;
+}
+
+#hud {
+    font-family: Fredoka, Arial, sans-serif;
+}
+
 [hidden] {
     display: none !important;
 }

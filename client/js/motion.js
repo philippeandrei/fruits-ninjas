@@ -169,6 +169,24 @@ setInterval(function () {
     }
 }, 1000 / SEND_RATE);
 
+// ---------- Buttons (A = select, II = pause) ----------
+
+function sendButton(button) {
+    if (!isJoined) return;
+    socket.emit("remote-button", { button: button });
+    if (navigator.vibrate) navigator.vibrate(25);
+}
+
+document.getElementById("btn-a").addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    sendButton("a");
+});
+
+document.getElementById("btn-pause").addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    sendButton("pause");
+});
+
 socket.on("join-success", function () {
     isJoined = true;
     motionControls.hidden = false;
